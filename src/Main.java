@@ -163,8 +163,7 @@ public class Main {
                                 }
                                 if (sobra == 1) {
                                     // O ultimo pedaco sem par segue intacto.
-                                    proximaRodada[quantidadePares] =
-                                            pedacosOrdenados[pedacosOrdenados.length - 1];
+                                    proximaRodada[quantidadePares] = pedacosOrdenados[pedacosOrdenados.length - 1];
                                 }
                                 pedacosOrdenados = proximaRodada;
                             }
