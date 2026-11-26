@@ -1,4 +1,3 @@
-
 public class PedidoDeMergeamento extends Comunicado
 {
     private final byte[] vetorParaMergear;
