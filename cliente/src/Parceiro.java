@@ -38,6 +38,7 @@ public class Parceiro
         {
             this.transmissor.writeObject (x);
             this.transmissor.flush       ();
+            this.transmissor.reset       ();
         }
         catch (IOException erro)
         {
@@ -47,21 +48,25 @@ public class Parceiro
 
     public Comunicado espie () throws Exception
     {
+        this.mutEx.acquireUninterruptibly();
         try
         {
-            this.mutEx.acquireUninterruptibly();
             if (this.proximoComunicado==null) this.proximoComunicado = (Comunicado)this.receptor.readObject();
-            this.mutEx.release();
             return this.proximoComunicado;
         }
         catch (Exception erro)
         {
             throw new Exception ("Erro de recepcao");
         }
+        finally
+        {
+            this.mutEx.release();
+        }
     }
 
     public Comunicado envie () throws Exception
     {
+        this.mutEx.acquireUninterruptibly();
         try
         {
             if (this.proximoComunicado==null) this.proximoComunicado = (Comunicado)this.receptor.readObject();
@@ -72,6 +77,10 @@ public class Parceiro
         catch (Exception erro)
         {
             throw new Exception ("Erro de recepcao");
+        }
+        finally
+        {
+            this.mutEx.release();
         }
     }
 

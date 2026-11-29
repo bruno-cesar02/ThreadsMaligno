@@ -182,7 +182,7 @@ public class OrdenadorDistribuido
                                 throw new Exception("Esperado Resultado do doador " + idDoador + ", recebido: " + respDoador);
                             }
 
-                            byte[] vetorDoado = ((Resultado) respDoador).getVetor();
+                            byte[] vetorDoado = ((Resultado) respDoador).getVetorResultante();
 
                             // Envia ao receptor para mergear com o vetor já armazenado nele
                             conexoes[idxReceptor].receba(new PedidoDeMergeamento(vetorDoado));
@@ -240,7 +240,7 @@ public class OrdenadorDistribuido
                 throw new Exception("Erro ao obter resultado final de " + idVencedor + ": " + respFinal);
             }
 
-            byte[] vetorFinal = ((Resultado) respFinal).getVetor();
+            byte[] vetorFinal = ((Resultado) respFinal).getVetorResultante();
             double tempoMergeMs = (System.nanoTime() - inicioMerge) / 1_000_000.0;
 
             // 5. Conferência de integridade e ordenação
