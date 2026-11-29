@@ -1,6 +1,7 @@
 SRC_DIR = src
 BIN_DIR = bin
 MAIN_CLASS = Main
+JVM_FLAGS = -Xmx8g
 
 ifeq (run,$(firstword $(MAKECMDGOALS)))
   RUN_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
@@ -12,7 +13,7 @@ build:
 	javac -d $(BIN_DIR) $(SRC_DIR)/*.java
 
 run: build
-	java -cp $(BIN_DIR) $(MAIN_CLASS) $(RUN_ARGS)
+	java $(JVM_FLAGS) -cp $(BIN_DIR) $(MAIN_CLASS) $(RUN_ARGS)
 
 clean:
 	rm -rf $(BIN_DIR)/*
