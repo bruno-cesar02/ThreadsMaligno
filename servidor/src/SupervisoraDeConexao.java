@@ -98,13 +98,13 @@ public class SupervisoraDeConexao extends Thread
                 else if (comunicado instanceof PedidoDeMergeamento)
                 {
                     PedidoDeMergeamento pedido = (PedidoDeMergeamento)comunicado;
-                    Log.registrar ("Recebi "+pedido);
+                    Log.registrar ("Recebi pedido de mergeamento com mais "+pedido.getVetorParaMergear().length+" itens");
 
                     if (this.vetorResultante==null)
                         throw new Exception ("Nada para mergear ainda");
 
                     long inicio = System.nanoTime();
-                    this.vetorResultante = Misturadora.merge (this.vetorResultante, pedido.getOutro());
+                    this.vetorResultante = Misturadora.merge (this.vetorResultante, pedido.getVetorParaMergear());
                     long tempo = System.nanoTime() - inicio;
 
                     Log.registrar ("Mergeei "+this.vetorResultante.length+" itens em "+
