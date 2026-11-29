@@ -36,6 +36,7 @@ public class Parceiro
     {
         try
         {
+            this.transmissor.reset ();
             this.transmissor.writeObject (x);
             this.transmissor.flush       ();
         }
