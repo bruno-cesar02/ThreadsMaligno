@@ -1,5 +1,6 @@
 import java.util.Random;
 
+
 public class Main {
     public static void printarParteDoVetor (int inicio , int fim, byte[] vetor) throws Exception{
         if (inicio < 1 || fim < inicio || fim > vetor.length){
@@ -14,6 +15,13 @@ public class Main {
             }
         }
         System.out.println("]");
+    }
+
+    public static byte[] completarVetorAutomaticamente ( byte[] vetor ){
+        for (int i = 0; i < vetor.length; i++) {
+            vetor[i] = (byte) (gerador.nextInt(256) - 128);
+        }
+        return  vetor;
     }
 
     public static void main(String[] args) {
@@ -68,9 +76,7 @@ public class Main {
                 }
 
             } else {
-                for (int i = 0; i < tamanho_do_vetor; i++) {
-                    vetor[i] = (byte) (gerador.nextInt(256) - 128);
-                }
+                vetor = completarVetorAutomaticamente(vetor);
                 System.out.println("Vetor de bytes aleatórios montado");
             }
 
@@ -120,15 +126,7 @@ public class Main {
                         break;
 
                     case ((byte) (5)):
-                        if (tempoSemParalelismo < 0)
-                            System.out.println("A opcao 1 ainda nao foi executada neste vetor.");
-                        else
-                            System.out.printf("Tempo da opcao 1: %.3f ms%n", tempoSemParalelismo);
 
-                        if (tempoComParalelismo < 0)
-                            System.out.println("A opcao 2 ainda nao foi executada neste vetor.");
-                        else
-                            System.out.printf("Tempo da opcao 2: %.3f ms%n", tempoComParalelismo);
                         break;
                     default:
                         System.err.println("POHA ANTA OS NUMEROS ESTÃO ESCRITOS E VOCÊ ERRA, BURRO");
